@@ -1,0 +1,36 @@
+void merge(int *nums,int low,int mid,int high){
+    int n1 = mid - low +1, n2 = high - mid;
+    int L[n1] , R[n2];
+    for(int i=0;i<n1;i++){
+        L[i] = *(nums + (low + i));
+    } 
+    for(int j=0;j<n2;j++){
+        R[j] = *(nums + (mid+1+j));
+    }
+    int i=0,j=0,k=low;
+    while(i<n1&&j<n2){
+        if(L[i]<=R[j]){
+            *(nums + (k++)) = L[i++];
+        }else
+            *(nums + (k++)) = R[j++];
+    }
+    while(i<n1) *(nums + (k++)) = L[i++];
+    while(j<n2) *(nums +(k++)) = R[j++];
+}
+void mergesort(int *nums, int low, int high){
+    if(low < high){
+        int mid = low + (high - low)/2;
+        mergesort(nums,low,mid);
+        mergesort(nums,mid+1,high);
+        merge(nums,low,mid,high);
+    }
+} 
+bool containsDuplicate(int* nums, int numsSize) {
+    mergesort(nums,0,numsSize-1);
+    for(int i=0;i<numsSize-1;i++){
+            if(*(nums + i) == *(nums + (i+1))){
+                 return true;
+            }
+    }
+    return false;  
+}
