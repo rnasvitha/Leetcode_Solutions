@@ -1,0 +1,34 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* deleteMiddle(struct ListNode* head) {
+    struct ListNode *temp = NULL;
+    if(head == NULL){
+        return false;
+    }
+    if(head->next == NULL){
+        temp = head;
+        head = NULL;
+        free(temp);
+        return head;
+    }
+    struct ListNode *slow = head;
+    struct ListNode *fast = head;
+    struct ListNode *prev = slow;
+    while(fast != NULL && fast->next != NULL){
+        prev = slow;
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    temp = prev->next;
+    prev->next = temp->next;
+    free(temp);
+
+    return head;
+
+}
